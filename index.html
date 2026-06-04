@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NJI DURELL — Full-Stack Software Engineer building scalable web systems from pixel to protocol." />
+  <meta name="author" content="NJI DURELL" />
+  <meta property="og:title"       content="NJI DURELL | Full-Stack Software Engineer" />
+  <meta property="og:description" content="I architect and build scalable web systems — from pixel to protocol." />
+  <meta property="og:type"        content="website" />
+  <title>NJI DURELL | Full-Stack Engineer</title>
+
+  <!-- Favicon: inline SVG data URI -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%2315803D'/><text x='16' y='22' font-family='sans-serif' font-weight='900' font-size='14' text-anchor='middle' fill='white'>ND</text></svg>" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Skill icons are embedded inline — no external CDN requests needed -->
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Scroll progress + ambient cursor glow -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ══════════════ PRELOADER ══════════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" aria-hidden="true">
+        <rect width="54" height="40" rx="4" fill="#15803D"/>
+        <text x="27" y="29"
+          font-family="Inter,'Helvetica Neue',Arial,sans-serif"
+          font-weight="900" font-size="23" letter-spacing="-0.5"
+          text-anchor="middle" fill="white">ND</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="navbar__logo" aria-label="NJI DURELL — Home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" aria-hidden="true">
+        <rect width="54" height="40" rx="4" fill="#15803D"/>
+        <text x="27" y="29"
+          font-family="Inter,'Helvetica Neue',Arial,sans-serif"
+          font-weight="900" font-size="23" letter-spacing="-0.5"
+          text-anchor="middle" fill="white">ND</text>
+      </svg>
+    </a>
+
+    <nav class="navbar__nav" aria-label="Primary navigation">
+      <a href="#about"    class="navbar__link">About</a>
+      <a href="#skills"   class="navbar__link">Skills</a>
+      <a href="#projects" class="navbar__link">Work</a>
+      <a href="#contact"  class="navbar__link">Contact</a>
+    </nav>
+
+    <button type="button" class="navbar__hamburger" id="hamburgerBtn"
+      aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <nav class="mobile-nav__links" aria-label="Mobile navigation">
+      <a href="#about"    class="mobile-nav__link">About</a>
+      <a href="#skills"   class="mobile-nav__link">Skills</a>
+      <a href="#projects" class="mobile-nav__link">Work</a>
+      <a href="#contact"  class="mobile-nav__link">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ══════════════ HERO ══════════════ -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="hero__aurora" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <span class="hero__eyebrow">
+            <span class="hero__status" aria-hidden="true"></span>
+            Available for work · Full-Stack Engineer
+          </span>
+          <h1 class="hero__headline">
+            <span class="hero__line">NJI</span>
+            <span class="hero__line hero__line--grad">DURELL<span class="hero__dot">.</span></span>
+          </h1>
+          <p class="hero__role" aria-label="I build scalable web systems">
+            <span class="hero__role-prefix">const&nbsp;focus&nbsp;=&nbsp;</span>"<span class="hero__rotator" id="roleRotator">scalable web systems</span>"
+          </p>
+          <p class="hero__description">
+            I architect and build robust web systems &mdash; crafting seamless
+            experiences from pixel to protocol, where clean code meets thoughtful design.
+          </p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary" data-magnetic>
+              View My Work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost" data-magnetic>Let's Connect</a>
+          </div>
+          <div class="hero__meta">
+            <div class="hero__meta-item">
+              <span class="hero__meta-k">Focus</span>
+              <span class="hero__meta-v">JavaScript · Node · APIs</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-k">Experience</span>
+              <span class="hero__meta-v">3+ Years Building</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-k">Based</span>
+              <span class="hero__meta-v">Open to Remote</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal__bar">
+              <span class="terminal__dot terminal__dot--r"></span>
+              <span class="terminal__dot terminal__dot--y"></span>
+              <span class="terminal__dot terminal__dot--g"></span>
+              <span class="terminal__file">engineer.js</span>
+            </div>
+            <div class="terminal__body">
+<span class="ln"><span class="tok-key">const</span> <span class="tok-fn">developer</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span></span>
+<span class="ln">  <span class="tok-prop">name</span><span class="tok-punc">:</span> <span class="tok-str">'NJI Durell'</span><span class="tok-punc">,</span></span>
+<span class="ln">  <span class="tok-prop">role</span><span class="tok-punc">:</span> <span class="tok-str">'Full-Stack Engineer'</span><span class="tok-punc">,</span></span>
+<span class="ln">  <span class="tok-prop">stack</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">'Node'</span><span class="tok-punc">,</span> <span class="tok-str">'Mongo'</span><span class="tok-punc">,</span> <span class="tok-str">'SQL'</span><span class="tok-punc">]</span><span class="tok-punc">,</span></span>
+<span class="ln">  <span class="tok-prop">mindset</span><span class="tok-punc">:</span> <span class="tok-str">'security-first'</span><span class="tok-punc">,</span></span>
+<span class="ln">  <span class="tok-fn">ship</span><span class="tok-punc">()</span> <span class="tok-punc">{</span> <span class="tok-key">return</span> <span class="tok-str">'🌱'</span><span class="tok-punc">; }</span><span class="tok-punc">,</span></span>
+<span class="ln"><span class="tok-punc">};</span></span>
+<span class="ln"><span class="tok-com">// building the future, one system at a time</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span class="hero__scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ══════════════ ABOUT ══════════════ -->
+    <section id="about" class="about section" aria-label="About">
+      <div class="section__container">
+        <div class="about__grid">
+
+          <div class="about__text">
+            <p class="section__label reveal">About Me</p>
+            <h2 class="section__heading reveal">
+              Building the future,<br /><em>one system at a time.</em>
+            </h2>
+            <p class="about__body reveal delay-1">
+              I'm a <strong>Full-Stack Software Engineer</strong> passionate about building robust, scalable
+              web applications. I specialise in the JavaScript ecosystem — from crafting
+              intuitive frontends to engineering <span class="hl">powerful backend APIs</span> and database architectures.
+            </p>
+            <p class="about__body reveal delay-2">
+              My engineering approach is grounded in <span class="hl">clean architecture</span>, security-first thinking,
+              and performance-driven design. I thrive at the intersection of functionality and
+              aesthetics — building systems that are as elegant to use as they are to read in code.
+            </p>
+            <div class="about__stats reveal delay-3">
+              <div class="about__stat">
+                <span class="about__stat-number" data-count="6" data-suffix="+">0+</span>
+                <span class="about__stat-label">Core Technologies</span>
+              </div>
+              <div class="about__stat">
+                <span class="about__stat-number" data-count="3" data-suffix="+">0+</span>
+                <span class="about__stat-label">Years Engineering</span>
+              </div>
+              <div class="about__stat">
+                <span class="about__stat-number" data-count="10" data-suffix="+">0+</span>
+                <span class="about__stat-label">Projects Shipped</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__visual reveal delay-2" aria-hidden="true">
+            <div class="about__card">
+              <div class="about__card-pattern"></div>
+              <div class="about__card-content">
+                <div class="about__monogram">ND</div>
+                <p class="about__tagline">Engineering Excellence</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SKILLS ══════════════ -->
+    <section id="skills" class="skills section section--alt" aria-label="Skills">
+      <div class="section__container">
+        <p class="section__label reveal">Core Expertise</p>
+        <h2 class="section__heading reveal">Technologies I <em>Master</em></h2>
+
+        <div class="skills__grid">
+
+          <!-- HTML5 -->
+          <div class="skill-card reveal-scale delay-1">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/>
+                <path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/>
+                <path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/>
+                <path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">HTML5</span>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="skill-card reveal-scale delay-2">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/>
+                <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/>
+                <path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/>
+                <path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/>
+                <path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/>
+                <path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">CSS3</span>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-card reveal-scale delay-3">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/>
+                <path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">JavaScript</span>
+          </div>
+
+          <!-- Node.js -->
+          <div class="skill-card reveal-scale delay-4">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <defs>
+                  <linearGradient id="nd-node-a" gradientUnits="userSpaceOnUse" x1="34.513" x2="27.157" y1="15.535" y2="30.448" gradientTransform="translate(-129.242 -73.715) scale(6.18523)">
+                    <stop offset="0" stop-color="#3F873F"/><stop offset=".33" stop-color="#3F8B3D"/><stop offset=".637" stop-color="#3E9638"/><stop offset=".934" stop-color="#3DA92E"/><stop offset="1" stop-color="#3DAE2B"/>
+                  </linearGradient>
+                  <linearGradient id="nd-node-b" gradientUnits="userSpaceOnUse" x1="30.009" x2="50.533" y1="23.359" y2="8.288" gradientTransform="translate(-129.242 -73.715) scale(6.18523)">
+                    <stop offset=".138" stop-color="#3F873F"/><stop offset=".402" stop-color="#52A044"/><stop offset=".713" stop-color="#64B749"/><stop offset=".908" stop-color="#6ABF4B"/>
+                  </linearGradient>
+                  <linearGradient id="nd-node-c" gradientUnits="userSpaceOnUse" x1="21.917" x2="40.555" y1="22.261" y2="22.261" gradientTransform="translate(-129.242 -73.715) scale(6.18523)">
+                    <stop offset=".092" stop-color="#6ABF4B"/><stop offset=".287" stop-color="#64B749"/><stop offset=".598" stop-color="#52A044"/><stop offset=".862" stop-color="#3F873F"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#nd-node-a)" d="M66.958.825a6.07 6.07 0 0 0-6.035 0L11.103 29.76c-1.895 1.072-2.96 3.095-2.96 5.24v57.988c0 2.143 1.183 4.167 2.958 5.24l49.82 28.934a6.07 6.07 0 0 0 6.036 0l49.82-28.935c1.894-1.072 2.958-3.096 2.958-5.24V35c0-2.144-1.183-4.167-2.958-5.24z"/>
+                <path fill="url(#nd-node-b)" d="M116.897 29.76 66.841.825A8.161 8.161 0 0 0 65.302.23L9.21 96.798a6.251 6.251 0 0 0 1.657 1.43l50.057 28.934c1.42.833 3.076 1.072 4.615.595l52.66-96.925a3.702 3.702 0 0 0-1.302-1.072z"/>
+                <path fill="url(#nd-node-c)" d="M116.898 98.225c1.42-.833 2.485-2.262 2.958-3.81L65.066.108c-1.42-.238-2.959-.119-4.26.715L11.104 29.639l53.606 98.355c.71-.12 1.54-.358 2.25-.715z"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">Node.js</span>
+          </div>
+
+          <!-- MongoDB -->
+          <div class="skill-card reveal-scale delay-5">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#439934" d="M88.038 42.812c1.605 4.643 2.761 9.383 3.141 14.296.472 6.095.256 12.147-1.029 18.142-.035.165-.109.32-.164.48-.403.001-.814-.049-1.208.012-3.329.523-6.655 1.065-9.981 1.604-3.438.557-6.881 1.092-10.313 1.687-1.216.21-2.721-.041-3.212 1.641-.014.046-.154.054-.235.08l.166-10.051-.169-24.252 1.602-.275c2.62-.429 5.24-.864 7.862-1.281 3.129-.497 6.261-.98 9.392-1.465 1.381-.215 2.764-.412 4.148-.618z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#45A538" d="M61.729 110.054c-1.69-1.453-3.439-2.842-5.059-4.37-8.717-8.222-15.093-17.899-18.233-29.566-.865-3.211-1.442-6.474-1.627-9.792-.13-2.322-.318-4.665-.154-6.975.437-6.144 1.325-12.229 3.127-18.147l.099-.138c.175.233.427.439.516.702 1.759 5.18 3.505 10.364 5.242 15.551 5.458 16.3 10.909 32.604 16.376 48.9.107.318.384.579.583.866l-.87 2.969z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#46A037" d="M88.038 42.812c-1.384.206-2.768.403-4.149.616-3.131.485-6.263.968-9.392 1.465-2.622.417-5.242.852-7.862 1.281l-1.602.275-.012-1.045c-.053-.859-.144-1.717-.154-2.576-.069-5.478-.112-10.956-.18-16.434-.042-3.429-.105-6.857-.175-10.285-.043-2.13-.089-4.261-.185-6.388-.052-1.143-.236-2.28-.311-3.423-.042-.657.016-1.319.029-1.979.817 1.583 1.616 3.178 2.456 4.749 1.327 2.484 3.441 4.314 5.344 6.311 7.523 7.892 12.864 17.068 16.193 27.433z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#409433" d="M65.036 80.753c.081-.026.222-.034.235-.08.491-1.682 1.996-1.431 3.212-1.641 3.432-.594 6.875-1.13 10.313-1.687 3.326-.539 6.652-1.081 9.981-1.604.394-.062.805-.011 1.208-.012-.622 2.22-1.112 4.488-1.901 6.647-.896 2.449-1.98 4.839-3.131 7.182a49.142 49.142 0 01-6.353 9.763c-1.919 2.308-4.058 4.441-6.202 6.548-1.185 1.165-2.582 2.114-3.882 3.161l-.337-.23-1.214-1.038-1.256-2.753a41.402 41.402 0 01-1.394-9.838l.023-.561.171-2.426c.057-.828.133-1.655.168-2.485.129-2.982.241-5.964.359-8.946z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#4FAA41" d="M65.036 80.753c-.118 2.982-.23 5.964-.357 8.947-.035.83-.111 1.657-.168 2.485l-.765.289c-1.699-5.002-3.399-9.951-5.062-14.913-2.75-8.209-5.467-16.431-8.213-24.642a4498.887 4498.887 0 00-6.7-19.867c-.105-.31-.407-.552-.617-.826l4.896-9.002c.168.292.39.565.496.879a6167.476 6167.476 0 016.768 20.118c2.916 8.73 5.814 17.467 8.728 26.198.116.349.308.671.491 1.062l.67-.78-.167 10.052z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#4AA73C" d="M43.155 32.227c.21.274.511.516.617.826a4498.887 4498.887 0 016.7 19.867c2.746 8.211 5.463 16.433 8.213 24.642 1.662 4.961 3.362 9.911 5.062 14.913l.765-.289-.171 2.426-.155.559c-.266 2.656-.49 5.318-.814 7.968-.163 1.328-.509 2.632-.772 3.947-.198-.287-.476-.548-.583-.866-5.467-16.297-10.918-32.6-16.376-48.9a3888.972 3888.972 0 00-5.242-15.551c-.089-.263-.34-.469-.516-.702l3.272-8.84z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#57AE47" d="M65.202 70.702l-.67.78c-.183-.391-.375-.714-.491-1.062-2.913-8.731-5.812-17.468-8.728-26.198a6167.476 6167.476 0 00-6.768-20.118c-.105-.314-.327-.588-.496-.879l6.055-7.965c.191.255.463.482.562.769 1.681 4.921 3.347 9.848 5.003 14.778 1.547 4.604 3.071 9.215 4.636 13.813.105.308.47.526.714.786l.012 1.045c.058 8.082.115 16.167.171 24.251z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" fill="#60B24F" d="M65.021 45.404c-.244-.26-.609-.478-.714-.786-1.565-4.598-3.089-9.209-4.636-13.813-1.656-4.93-3.322-9.856-5.003-14.778-.099-.287-.371-.514-.562-.769 1.969-1.928 3.877-3.925 5.925-5.764 1.821-1.634 3.285-3.386 3.352-5.968.003-.107.059-.214.145-.514l.519 1.306c-.013.661-.072 1.322-.029 1.979.075 1.143.259 2.28.311 3.423.096 2.127.142 4.258.185 6.388.069 3.428.132 6.856.175 10.285.067 5.478.111 10.956.18 16.434.008.861.098 1.718.152 2.577z"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">MongoDB</span>
+          </div>
+
+          <!-- MySQL -->
+          <div class="skill-card reveal-scale delay-6">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">MySQL</span>
+          </div>
+
+          <!-- Python -->
+          <div class="skill-card reveal-scale delay-6">
+            <div class="skill-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+                <defs>
+                  <linearGradient id="nd-py-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
+                    <stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/>
+                  </linearGradient>
+                  <linearGradient id="nd-py-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
+                    <stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#nd-py-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/>
+                <path fill="url(#nd-py-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/>
+              </svg>
+            </div>
+            <span class="skill-card__name">Python</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PROJECTS ══════════════ -->
+    <section id="projects" class="projects section" aria-label="Portfolio">
+      <div class="section__container">
+        <p class="section__label reveal">Selected Work</p>
+        <h2 class="section__heading reveal">What I've <em>Built</em></h2>
+
+        <div id="projects-grid" class="projects__grid" aria-live="polite" aria-busy="true">
+          <!-- Skeleton cards shown during load -->
+          <div class="project-skeleton" aria-hidden="true"></div>
+          <div class="project-skeleton" aria-hidden="true"></div>
+          <div class="project-skeleton" aria-hidden="true"></div>
+        </div>
+
+        <p class="projects__empty" id="projectsEmpty" hidden>
+          No projects found. Check back soon.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <section id="contact" class="contact section section--dark" aria-label="Contact">
+      <div class="section__container">
+        <p class="section__label reveal">Get In Touch</p>
+        <h2 class="section__heading contact__heading reveal">
+          Let's Build Something<br /><em>Remarkable.</em>
+        </h2>
+        <p class="contact__body reveal delay-1">
+          Available for freelance projects, full-time roles, and collaboration.
+        </p>
+        <div class="contact__cta reveal delay-2">
+          <a href="mailto:durellnji16@gmail.com" class="btn btn--primary btn--lg">
+            durellnji16@gmail.com
+          </a>
+        </div>
+        <div class="contact__social reveal delay-3">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+            class="social-link" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+              viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387
+                .599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416
+                -.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729
+                1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997
+                .107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931
+                0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0
+                1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138
+                3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118
+                3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921
+                .43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797
+                24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer"
+            class="social-link" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+              viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037
+                -1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046
+                c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337
+                7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782
+                13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542
+                C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24
+                .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <div class="footer__container">
+      <a href="#hero" class="footer__logo" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" aria-hidden="true">
+          <rect width="54" height="40" rx="4" fill="#15803D"/>
+          <text x="27" y="29"
+            font-family="Inter,'Helvetica Neue',Arial,sans-serif"
+            font-weight="900" font-size="23" letter-spacing="-0.5"
+            text-anchor="middle" fill="white">ND</text>
+        </svg>
+      </a>
+      <p class="footer__copy">&copy; <span id="footerYear"></span> NJI DURELL. All rights reserved.</p>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ND Admin</title>
+  <!-- Disallow indexing of this page -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%230A192F'/><text x='16' y='22' font-family='sans-serif' font-weight='900' font-size='14' text-anchor='middle' fill='white'>ND</text></svg>" />
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- ══════════════ LOGIN VIEW ══════════════ -->
+  <div class="login-view" id="loginView">
+    <div class="login-card">
+      <div class="login-card__logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" aria-hidden="true">
+          <rect width="54" height="40" rx="4" fill="#0A192F"/>
+          <text x="27" y="29"
+            font-family="Inter,'Helvetica Neue',Arial,sans-serif"
+            font-weight="900" font-size="23" letter-spacing="-0.5"
+            text-anchor="middle" fill="white">ND</text>
+        </svg>
+      </div>
+      <h1 class="login-card__title">Admin Portal</h1>
+      <p class="login-card__sub">Authorised access only.</p>
+
+      <form class="login-form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="field__label" for="username">Username</label>
+          <input
+            class="field__input" type="text" id="username" name="username"
+            autocomplete="username" spellcheck="false" required />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <div class="field__password-wrap">
+            <input
+              class="field__input" type="password" id="password" name="password"
+              autocomplete="current-password" required />
+            <button type="button" class="field__toggle" id="passwordToggle"
+              aria-label="Toggle password visibility">
+              <!-- Eye icon (show) -->
+              <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <!-- Eye-off icon (hide) — shown when password is visible -->
+              <svg class="icon-eye-off hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span id="loginBtnText">Sign In</span>
+          <svg class="btn-login__spinner hidden" id="loginSpinner"
+            xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════ DASHBOARD VIEW ══════════════ -->
+  <div class="dashboard" id="dashboardView" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__top">
+        <a href="/" class="sidebar__logo" aria-label="Back to portfolio">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" aria-hidden="true">
+            <rect width="54" height="40" rx="4" fill="#0A192F"/>
+            <text x="27" y="29"
+              font-family="Inter,'Helvetica Neue',Arial,sans-serif"
+              font-weight="900" font-size="23" letter-spacing="-0.5"
+              text-anchor="middle" fill="white">ND</text>
+          </svg>
+        </a>
+        <p class="sidebar__label">Admin Panel</p>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__link sidebar__link--active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Projects
+        </a>
+      </nav>
+
+      <div class="sidebar__bottom">
+        <button type="button" class="sidebar__logout" id="logoutBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h1 class="dash-header__title">Projects</h1>
+          <p class="dash-header__sub">Manage your portfolio showcase.</p>
+        </div>
+      </header>
+
+      <!-- Add Project Form -->
+      <section class="add-project">
+        <h2 class="add-project__title">Add New Project</h2>
+        <p class="add-project__sub">
+          Paste a URL — title and preview image are scraped automatically.
+        </p>
+
+        <form class="add-form" id="addForm" novalidate>
+          <div class="add-form__row">
+            <div class="field field--grow">
+              <label class="field__label" for="projectUrl">Website URL</label>
+              <input
+                class="field__input" type="url" id="projectUrl" name="url"
+                placeholder="https://example.com"
+                autocomplete="off" spellcheck="false" required />
+            </div>
+            <button type="submit" class="btn-add" id="addBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span id="addBtnText">Add Project</span>
+            </button>
+          </div>
+
+          <p class="add-form__status" id="addStatus" hidden></p>
+        </form>
+      </section>
+
+      <!-- Projects Table -->
+      <section class="projects-section">
+        <div class="projects-section__header">
+          <h2 class="projects-section__title">All Projects</h2>
+          <span class="projects-section__count" id="projectCount">— projects</span>
+        </div>
+
+        <!-- Loading state -->
+        <div class="table-loading" id="tableLoading" aria-label="Loading projects">
+          <div class="table-loading__spinner"></div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap" id="tableWrap" hidden>
+          <table class="proj-table" role="table">
+            <thead>
+              <tr>
+                <th scope="col">Preview</th>
+                <th scope="col">Title</th>
+                <th scope="col">URL</th>
+                <th scope="col">Date Added</th>
+                <th scope="col">Visible</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTbody"></tbody>
+          </table>
+        </div>
+
+        <p class="table-empty" id="tableEmpty" hidden>
+          No projects yet. Add one above.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirm delete modal -->
+  <div class="modal-overlay" id="deleteModal" aria-modal="true" role="dialog"
+    aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+      <h3 class="modal__title" id="modalTitle">Delete Project</h3>
+      <p class="modal__body">
+        Are you sure you want to delete <strong id="modalProjectTitle"></strong>?
+        This cannot be undone.
+      </p>
+      <div class="modal__actions">
+        <button type="button" class="btn-cancel" id="modalCancel">Cancel</button>
+        <button type="button" class="btn-delete-confirm" id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
